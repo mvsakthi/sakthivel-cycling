@@ -1,0 +1,27 @@
+# Strava bulk export (use import script; keep site assets only)
+export_117895728/
+export_117895728.zip
+*.zip
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*.tmp
+*.swp
+.idea/
+.vscode/
+
+# Local profile drafts (not part of the site)
+*Faculty*.csv
+*Faculty*.docx
+*Publications*.rtf

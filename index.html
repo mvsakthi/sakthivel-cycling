@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAKTHIVEL — Cycling Professional</title>
+  <meta name="description" content="Dr. Sakthivel Velusamy — full Strava rides, route maps, photos, and country-wise cycling stats." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Sakthivel home">
+      <span class="logo-mark">SV</span>
+      <span class="logo-word">SAKTHIVEL</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#stats">Stats</a>
+      <a href="#map">Map</a>
+      <a href="#countries">Countries</a>
+      <a href="#bike">Bike</a>
+      <a href="#rides">Rides</a>
+      <a href="#photos">Photos</a>
+      <a href="#connect" class="nav-cta">Connect</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" hidden>
+    <a href="#about">About</a>
+    <a href="#stats">Stats</a>
+    <a href="#map">Map</a>
+    <a href="#countries">Countries</a>
+    <a href="#bike">Bike</a>
+    <a href="#rides">Rides</a>
+    <a href="#photos">Photos</a>
+    <a href="#connect">Connect</a>
+  </nav>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-media">
+        <img
+          class="hero-img"
+          src="assets/hero-ride.jpg"
+          alt="Dr. Sakthivel with Alton road bike"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero-veil" aria-hidden="true"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-brand">SAKTHIVEL</p>
+        <h1 class="hero-title">Built for the long ride.</h1>
+        <p class="hero-lede">
+          Road cyclist. Associate Professor. Assistant Director at VIT Chennai.
+          From Chennai roads to Korea’s bike paths — rides, GPS maps, and the Alton 2×7 road bike.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://www.strava.com/athletes/117895728" target="_blank" rel="noopener noreferrer">View on Strava</a>
+          <a class="btn btn-ghost" href="#bike">Alton bike</a>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="section-inner about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">The rider</p>
+          <h2>Dr. Sakthivel Velusamy</h2>
+          <p id="athlete-bio">
+            Between campus corridors and open roads, Sakthivel rides with the same
+            precision he brings to software and research — Chennai endurance days,
+            Korea coastal and river paths, stamp stations, and the Alton road bike.
+          </p>
+          <ul class="about-meta">
+            <li><span>Base</span> <span id="athlete-base">VIT Chennai · India &amp; South Korea</span></li>
+            <li><span>Bike</span> Alton road · 2×7 gear · Made in Korea</li>
+            <li><span>Strava</span> <a id="athlete-strava" href="https://www.strava.com/athletes/117895728" target="_blank" rel="noopener noreferrer">Athlete 117895728</a></li>
+          </ul>
+        </div>
+        <aside class="about-portrait">
+          <figure>
+            <img id="athlete-photo" src="assets/rider-alton.jpg" alt="Dr. Sakthivel with Alton road bike in Korea" />
+            <figcaption>Korea certification stop — Alton road bike, clear frame shot.</figcaption>
+          </figure>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bike-section" id="bike">
+      <div class="section-inner bike-grid">
+        <div class="bike-copy">
+          <p class="eyebrow">Machine</p>
+          <h2>Alton Velox · 2×7</h2>
+          <p class="section-lede">
+            Korean-made Alton road bike — drop bars, Velox rims, double chainring
+            × 7-speed cassette. The machine behind the Korea and Chennai kilometers.
+          </p>
+          <ul class="bike-specs">
+            <li><span>Brand</span> Alton · Velox</li>
+            <li><span>Origin</span> Made in Korea</li>
+            <li><span>Drivetrain</span> 2 × 7 (14 gears)</li>
+            <li><span>Style</span> Road / endurance</li>
+          </ul>
+        </div>
+        <figure class="bike-shot">
+          <img src="assets/alton-velox.png" alt="Alton Velox road bike — black frame with white Alton branding" />
+          <figcaption>Alton Velox road bike</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="stats" id="stats">
+      <div class="section-inner">
+        <p class="eyebrow">Season snapshot</p>
+        <h2>Numbers that keep the wheels turning.</h2>
+        <p class="section-lede" id="stats-lede">
+          Loading live Strava totals…
+        </p>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-value" id="stat-distance" data-count="0">0</span>
+            <span class="stat-unit">km</span>
+            <span class="stat-label">Total distance</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-hours" data-count="0">0</span>
+            <span class="stat-unit">hrs</span>
+            <span class="stat-label">Time in saddle</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-elev" data-count="0">0</span>
+            <span class="stat-unit">m</span>
+            <span class="stat-label">Elevation gain</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-rides" data-count="0">0</span>
+            <span class="stat-unit">rides</span>
+            <span class="stat-label">Logged activities</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section" id="map">
+      <div class="section-inner">
+        <p class="eyebrow">Route map</p>
+        <h2>Every GPS track, plotted.</h2>
+        <p class="section-lede">Select a ride to highlight its route. All synced polylines render on the map.</p>
+        <div id="route-map" class="route-map" role="img" aria-label="Interactive map of Strava ride routes"></div>
+        <p class="map-hint" id="map-hint">Waiting for Strava sync data…</p>
+      </div>
+    </section>
+
+    <section class="countries" id="countries">
+      <div class="section-inner">
+        <p class="eyebrow">Country wise</p>
+        <h2>Where the kilometers land.</h2>
+        <div class="country-list" id="country-list">
+          <p class="empty-note">Country rollup appears after sync.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rides" id="rides">
+      <div class="section-inner">
+        <div class="rides-head">
+          <div>
+            <p class="eyebrow">All activities</p>
+            <h2>Full ride log</h2>
+          </div>
+          <div class="rides-tools">
+            <label class="sr-only" for="sport-filter">Filter sport</label>
+            <select id="sport-filter" class="filter-select">
+              <option value="all">All sports</option>
+            </select>
+            <a class="text-link" href="https://www.strava.com/athletes/117895728" target="_blank" rel="noopener noreferrer">Open Strava →</a>
+          </div>
+        </div>
+        <ul class="ride-list" id="ride-list">
+          <li class="empty-note">No subscription needed: request a free Strava data download, then run <code>import-strava-export.ps1</code>.</li>
+        </ul>
+        <div class="pagination" id="ride-pagination" hidden>
+          <button type="button" class="btn btn-ghost" id="ride-prev">Prev</button>
+          <div class="pagination-pages" id="ride-pages"></div>
+          <button type="button" class="btn btn-ghost" id="ride-next">Next</button>
+          <p class="pagination-status" id="ride-page-status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="photos" id="photos">
+      <div class="section-inner">
+        <div class="gallery-head">
+          <div>
+            <p class="eyebrow">Gallery</p>
+            <h2>Ride photos</h2>
+            <p class="section-lede">Filter the archive, then click any frame to view slide by slide.</p>
+          </div>
+          <p class="gallery-count" id="gallery-count">0 photos</p>
+        </div>
+
+        <div class="gallery-filters" role="search" aria-label="Photo filters">
+          <label class="filter-field">
+            <span>Country</span>
+            <select id="photo-filter-country" class="filter-select">
+              <option value="all">All countries</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Sport</span>
+            <select id="photo-filter-sport" class="filter-select">
+              <option value="all">All sports</option>
+            </select>
+          </label>
+          <label class="filter-field filter-field-wide">
+            <span>Ride</span>
+            <select id="photo-filter-ride" class="filter-select">
+              <option value="all">All rides</option>
+            </select>
+          </label>
+          <label class="filter-field filter-field-wide">
+            <span>Search</span>
+            <input id="photo-filter-search" class="filter-input" type="search" placeholder="Search ride name…" autocomplete="off" />
+          </label>
+          <button type="button" class="btn btn-ghost filter-reset" id="photo-filter-reset">Reset</button>
+        </div>
+
+        <div class="photo-grid" id="photo-grid">
+          <p class="empty-note">Photos appear here after sync.</p>
+        </div>
+        <div class="photo-more-wrap" id="photo-more-wrap" hidden>
+          <button type="button" class="btn btn-ghost" id="photo-more">Show more photos</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Photo slideshow">
+        <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close slideshow">×</button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-image" src="" alt="" />
+          <figcaption>
+            <p class="lightbox-title" id="lightbox-title"></p>
+            <p class="lightbox-meta" id="lightbox-meta"></p>
+          </figcaption>
+        </figure>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">›</button>
+        <div class="lightbox-footer">
+          <span id="lightbox-counter">1 / 1</span>
+          <div class="lightbox-actions">
+            <button type="button" class="btn btn-ghost" id="lightbox-prev-sm">Prev</button>
+            <button type="button" class="btn btn-primary" id="lightbox-next-sm">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="connect" id="connect">
+      <div class="section-inner connect-panel">
+        <p class="hero-brand connect-brand">SAKTHIVEL</p>
+        <h2>Ride along. Stay curious.</h2>
+        <p>
+          Follow the training log on Strava, or sync the latest export into this site
+          with the included PowerShell importer.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://www.strava.com/athletes/117895728" target="_blank" rel="noopener noreferrer">Strava profile</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/dr-sakthivel-velusamy-b6120b40" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-inner footer-row">
+      <p>© <span id="year"></span> Dr. Sakthivel Velusamy</p>
+      <p class="footer-note" id="sync-stamp">Cycling professional site · Athlete ID 117895728</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
