@@ -8,8 +8,6 @@
   const countryList = document.querySelector("#country-list");
   const photoGrid = document.querySelector("#photo-grid");
   const mapHint = document.querySelector("#map-hint");
-  const syncStamp = document.querySelector("#sync-stamp");
-
   let stravaData = null;
   let map = null;
   let routeLayer = null;
@@ -546,10 +544,6 @@
     animateCount(document.getElementById("stat-hours"), hrs);
     animateCount(document.getElementById("stat-elev"), elev);
     animateCount(document.getElementById("stat-rides"), rides);
-
-    if (syncStamp) {
-      syncStamp.textContent = `Synced from Strava · ${rides} activities · ID ${a.id || "117895728"}`;
-    }
 
     renderCountries(data.countries || []);
     renderPhotos(data.photos || [], data.activities || []);
